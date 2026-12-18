@@ -50,9 +50,11 @@ SCEC's servers.
   (casts for stricter gcc, dependencies `Makefile.am`). `check_largefiles_md5.py`
   therefore rejects it, and no file matching SCEC's md5 is published.
 - **Change.** We package SCECcode/sfcvm211 at `e7bc69550496762f557757e196ca687f0a4dc895`
-  with `git archive --prefix=sfcvm211/ e7bc695 | gzip -n`, keep it in our reference
-  archive as `ucvm/ea26c74…/largefiles/sfcvm211-e7bc69550496.tar.gz` (staged as
-  `sfcvm211.tar.gz` for a build), and set the md5 here to that file's. The URL is
+  with entries `./sfcvm211/…`, as SCEC packages it (`ucvm_setup.py` extracts with
+  `--strip 2`; a first package with entries `sfcvm211/…` lost a level and failed the
+  2026-12-18 build), mtime 0 and owner 0. It is kept in our reference archive as
+  `ucvm/ea26c74…/largefiles/sfcvm211-e7bc69550496-dot.tar.gz` (staged as
+  `sfcvm211.tar.gz` for a build), and the md5 here is that file's. The URL is
   unchanged, so a download from SCEC's server fails the check: a build of this fork
   takes the archived file. The served tarball is archived beside it.
 - **Effect on results.** None on the model data, which `make_data_files.py` downloads
