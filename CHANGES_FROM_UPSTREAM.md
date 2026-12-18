@@ -26,14 +26,20 @@ unchanged since 2026-08-07. Core UCVM adds a floating-point tolerance on the int
 depth check (`src/ucvm/ucvm.c`), MPI and `ucvm2mesh` work, and fetches netcdf-c from
 SCEC's Globus. New: the `sfcvm211` and `shakeout2` models, updated CVM-H basin models and
 the TileDB library. A build on this base must reproduce the previous base's cvmsi and
-sfcvm answers at the reference points before it is used (bbpservices-dev BT3).
+sfcvm answers at the reference points before it is used.
 
 ## Large files
 
 The model tarballs, the model data their build scripts fetch, and the libraries are not
 in git. They are kept, md5-checked and with a manifest, in our reference-data archive
-under `ucvm/<base commit>/` (bbpservices-dev BT3, T241), so a build does not depend on
+under `ucvm/<base commit>/`, so a build does not depend on
 SCEC's servers.
+
+## How changes are referenced
+
+Each change of ours has an id in the table below (`UCVM-RSS-n`). Commit messages and these
+notes cite only those ids and a plain reason; they do not refer to private trackers or
+repositories. (Commits before 2026-12-18 still carry such references; history is not rewritten.)
 
 ## Changes carried
 
