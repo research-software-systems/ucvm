@@ -37,4 +37,24 @@ SCEC's servers.
 
 ## Changes carried
 
-None yet.
+| Id | Summary | Files | Upstream |
+|---|---|---|---|
+| UCVM-RSS-1 | sfcvm211: build from SCECcode/sfcvm211 `e7bc695` (packaged by us), not the stale served tarball | `setup/setup.list` (SFCVM211 md5sum) | Not offered; for the maintainer to report |
+
+### UCVM-RSS-1: sfcvm211 tarball
+
+- **Problem.** At `ea26c74`, `setup.list` gives SFCVM211 md5 `88bea0b896334cfe9f3d3f7c1b12e4ab`,
+  but the file SCEC serves at `ucvm/v26_8_1/model/sfcvm211.tar.gz` (checked 2026-12-18) has
+  md5 `a65ab2c95dc012a6fafcb168668dc21d`. Its newest file is dated 2026-08-28, before
+  SCECcode/sfcvm211 `2998b5d` (python3), `c236b03` (missing import) and `e7bc695`
+  (casts for stricter gcc, dependencies `Makefile.am`). `check_largefiles_md5.py`
+  therefore rejects it, and no file matching SCEC's md5 is published.
+- **Change.** We package SCECcode/sfcvm211 at `e7bc69550496762f557757e196ca687f0a4dc895`
+  with `git archive --prefix=sfcvm211/ e7bc695 | gzip -n`, keep it in our reference
+  archive as `ucvm/ea26c74…/largefiles/sfcvm211-e7bc69550496.tar.gz` (staged as
+  `sfcvm211.tar.gz` for a build), and set the md5 here to that file's. The URL is
+  unchanged, so a download from SCEC's server fails the check: a build of this fork
+  takes the archived file. The served tarball is archived beside it.
+- **Effect on results.** None on the model data, which `make_data_files.py` downloads
+  separately (`USGS_SFCVM_v21-1_detailed.h5`, `USGS_SFCVM_v21-0_regional.h5`).
+- **Drop when** SCEC publishes a tarball matching its `setup.list`.

@@ -4,6 +4,6 @@
   "upstream_base_commit": "ea26c74934bbc0cc07a872cfa595b39cec0f6ee0",
   "upstream_release_target": "UCVM 26.10 (not tagged upstream at the base)",
   "models": ["cvmsi", "sfcvm", "sfcvm211", "shakeout2"],
-  "changes": [],
+  "changes": ["UCVM-RSS-1"],
   "changes_doc": "CHANGES_FROM_UPSTREAM.md"
 }
